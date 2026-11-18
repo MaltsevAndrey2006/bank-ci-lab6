@@ -11,6 +11,7 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /** Бизнес-логика: загрузка данных из XML, поиск, фильтрация, статистика, отчёт. */
@@ -73,6 +74,11 @@ public class BankService {
 
     public List<Customer> getCustomers() {
         return customers;
+    }
+
+    /** Ищет клиента по идентификатору. */
+    public Optional<Customer> findCustomerById(long id) {
+        return customers.stream().filter(c -> c.getId() == id).findFirst();
     }
 
     public List<Account> getAllAccounts() {
@@ -147,5 +153,13 @@ public class BankService {
             row[1] += a.getBalance();
         }
         return report;
+    }
+
+    /** Возвращает n счетов с наибольшим балансом. */
+    public List<Account> getTopAccounts(int n) {
+        return accounts.stream()
+                .sorted(Comparator.comparingLong(Account::getBalance).reversed())
+                .limit(n)
+                .collect(Collectors.toList());
     }
 }
