@@ -148,4 +148,12 @@ public class BankService {
         }
         return report;
     }
+
+    /** Возвращает n счетов с наибольшим балансом. */
+    public List<Account> getTopAccounts(int n) {
+        return accounts.stream()
+                .sorted(Comparator.comparingLong(Account::getBalance).reversed())
+                .limit(n)
+                .collect(Collectors.toList());
+    }
 }

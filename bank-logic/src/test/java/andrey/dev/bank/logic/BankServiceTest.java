@@ -79,4 +79,13 @@ class BankServiceTest {
         assertEquals(4L, report.get(AccountType.SAVING)[0]);
         assertEquals(28290L, report.get(AccountType.SAVING)[1]);
     }
+
+    @Test
+    void topAccountsAreSortedByBalance() {
+        List<Account> top = service.getTopAccounts(3);
+        assertEquals(3, top.size());
+        assertEquals(15000L, top.get(0).getBalance());
+        assertEquals(8000L, top.get(1).getBalance());
+        assertEquals(5200L, top.get(2).getBalance());
+    }
 }
