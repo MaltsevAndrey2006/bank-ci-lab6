@@ -28,6 +28,12 @@ class BankServiceTest {
     }
 
     @Test
+    void findsCustomerById() {
+        assertEquals("Олег Ковалев", service.findCustomerById(3).orElseThrow().getFullName());
+        assertTrue(service.findCustomerById(99).isEmpty());
+    }
+
+    @Test
     void totalAndAverageBalance() {
         assertEquals(32745L, service.getTotalBalance(all));
         assertEquals(4093.125, service.getAverageBalance(all), 0.0001);
