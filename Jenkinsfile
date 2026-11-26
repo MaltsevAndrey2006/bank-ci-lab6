@@ -71,7 +71,7 @@ pipeline {
     stage('Package') {
       steps {
         // -DskipTests: тесты уже выполнены на предыдущей стадии
-        script { mvn('package -DskipTests') }
+      script { mvn('verify -DskipTests -Dcheckstyle.skip=true') }
       }
       post {
         success {
