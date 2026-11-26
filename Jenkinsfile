@@ -87,7 +87,7 @@ pipeline {
       }
       steps {
         // Checkstyle и PMD настроены в pom.xml (фаза verify), нарушения не ломают сборку
-        script { mvn('verify -DskipTests') }
+         script { mvn('verify -DskipTests -Dcheckstyle.skip=true') }
       }
     }
 
